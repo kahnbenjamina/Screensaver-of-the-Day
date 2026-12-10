@@ -21,7 +21,7 @@ def bskyconn(pathdir):
     return client
 
 # uploads video to bluesky with appropriate metadata
-def bskyupload(row, date, pathdir, client):
+def bskyupload(row, date, pathdir, client, holiMsg):
     alttext = f"A video of the screensaver {row['fullname']} created by {row['creator']} in {row['year']} for {row['product']} on {row['os']}."
     posttext = (
         f" - {date}:\n"
@@ -34,6 +34,10 @@ def bskyupload(row, date, pathdir, client):
         f"Resolution: {row['vidheight']}x{row['vidwidth']}\n\n"
     )
 
+    holitext = (
+        f"{holiMsg}\n\n"
+    )
+
     with open(Path.joinpath(pathdir, "videos", f"{row['key']}.mp4"), 'rb') as f:
         vid_data = f.read()
 
@@ -41,6 +45,9 @@ def bskyupload(row, date, pathdir, client):
 
     # post text
     text_builder = client_utils.TextBuilder()
+    # only if the post is for a holiday
+    if holiMsg is not None:
+        text_builder.text(holitext)
     text_builder.tag('#ScreensaverOTD', 'ScreenSaverOTD')
     text_builder.text(posttext)
     text_builder.tag('#Screensaver', 'Screensaver')

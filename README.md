@@ -2,6 +2,7 @@
 
 <p>This is a script that powers a Bluesky bot which posts a randomly selected pre-recorded screensaver video and some info about it from a database daily at 12:00 UTC.</p>
 <p>You can find the link to the bot <a href="https://bsky.app/profile/screensavermuseum.neocities.org" target="_blank" rel="noopener noreferrer">here</a>.</p>
+<p>It can also make specialty posts on certain holidays included in the database.
 <p>It also has functionality to upload any unuploaded screensavers to the <a href="https://www.youtube.com/@ScreensaverMuseum" target="_blank" rel="noopener noreferrer">Screensaver Museum</a> YouTube channel.</p>
 <p>It collects data regarding engagement from the Bluesky and YouTube posting as well and saves it to a local database. It also reports these results weekly via email, a sample of which can be found in <code>SampleEmail.html</code>.
 <p>For a list of FAQs about this project: please visit the <a href="https://screensavermuseum.neocities.org/" target="_blank" rel="noopener noreferrer">FAQs website</a>.</p>
@@ -13,7 +14,7 @@
     - <code>bluesky.py</code> is the file that handles uploading to Bluesky and collecting related analytics.
     - <code>youtube.py</code> handles uploading the videos to YouTube and collecting related analytics.
     - <code>emailrecap.py</code> handles reporting analytics to the user via email weekly.
-- The project database file (<code>ScreenSaverOTD.db</code>) in the root directory of the project. You can refer to the included <code>Sample.db</code> to see an example of the database schema the code is looking for. It includes three tables: <code>scrnsvrotd</code> which contains the main info, <code>ytstats</code> which stores collected YouTube analytics, and <code>bskystats</code> which stores collected Bluesky analytics.
+- The project database file (<code>ScreenSaverOTD.db</code>) in the root directory of the project. You can refer to the included <code>Sample.db</code> to see an example of the database schema the code is looking for. It includes four tables: <code>scrnsvrotd</code> which contains the main info, <code>ytstats</code> which stores collected YouTube analytics, <code>bskystats</code> which stores collected Bluesky analytics, and <code>holidays</code> which contains information about holidays. <code>holidays</code> uses <code>tag</code> to connect with <code>scrnsvrotd</code>'s <code>tags</code> field.
 - An environment file (<code>.env</code>) in the root directory of the project with following variables:
     - <code>ACCTNAME</code>: The name of the Bluesky account.
     - <code>APPID</code>: The app password you generated in the above Bluesky account.
@@ -27,7 +28,6 @@
 
 - Logging
 - More robust analysis
-- Theme Days/Weeks
 
 ## Version History/Changelog
 
@@ -56,3 +56,5 @@
 <em>2026-09-11</em>: Fixed a bug that occured when the program reached the end of a cycle of screensavers and did not properly move on to a new one. Added some more flair to the FAQ website. Database up to <em>158</em> recorded out of <em>198</em> total.
 
 <em>2026-11-05</em>: Spun off the website portion of this repository into <a href="https://github.com/kahnbenjamina/Screensaver-Museum" target="_blank" rel="noopener noreferrer">its own separate repo</a>. Small changes to reflect website name changes. Database up to <em>171</em> recorded out of <em>200</em> total.
+
+<strong>v2.0</strong> - <em>2026-12-09<em>: Pushed the holidays/themes update which brings this part of the broader project to the next big milestone of its feature development. Updated <code>sotd.py</code> and <code>bluesky.py</code> to add this functionality. Added a new column, <code>tags</code> to <code>scrnsvrotd</code> in the database to connect with the new <code>holidays</code> table. Also updated <code>Sample.db</code> to reflect these new features. Database totals up to <em>178</em> recorded out of <em>249</em> total.
