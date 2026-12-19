@@ -22,16 +22,19 @@ def bskyconn(pathdir):
 
 # uploads video to bluesky with appropriate metadata
 def bskyupload(row, date, pathdir, client, holiMsg):
+    name = row['shortname'] if row['shortname'] is not None else row['fullname']
+    prod = row['prodshort'] if row['prodshort'] is not None else row['product']
+
     alttext = f"A video of the screensaver {row['fullname']} created by {row['creator']} in {row['year']} for {row['product']} on {row['os']}."
     posttext = (
         f" - {date}:\n"
-        f"{row['fullname']}\n\n"
+        f"{name}\n\n"
         f"Year: {row['year']}\n"
         f"Creator: {row['creator']}\n"
-        f"Product: {row['product']}\n"
+        f"Product: {prod}\n"
         f"Publisher: {row['publisher']}\n"
         f"Systems: {row['os']}\n"
-        f"Resolution: {row['vidheight']}x{row['vidwidth']}\n\n"
+        f"Resolution: {row['vidwidth']}x{row['vidheight']}\n\n"
     )
 
     holitext = (

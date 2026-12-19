@@ -144,7 +144,7 @@ def initialize_upload(youtube, row, plid):
         f"Product: {row['product']}\n"
         f"Publisher: {row['publisher']}\n"
         f"Native OS: {row['os']}\n"
-        f"Original Resolution: {row['vidheight']}x{row['vidwidth']}\n\n"
+        f"Original Resolution: {row['vidwidth']}x{row['vidheight']}\n\n"
         f"More from this product: https://www.youtube.com/playlist?list={plid}\n\n"
         f"For daily screensavers, check out the Screensaver of the Day Bluesky account: https://bsky.app/profile/screensavermuseum.neocities.org\n"
         f"For more information on the project, check out our website: https://screensavermuseum.neocities.org"
